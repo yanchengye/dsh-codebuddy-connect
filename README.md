@@ -301,7 +301,10 @@ absent tab row degrades to rendering in the slot itself rather than vanishing.
 ### The header chip's forecast
 
 With a reachable browser the chip states the balance **and** an allowance for the
-rest of the cycle: `605 left 79.8% · 43 per workday`. The hover detail is the shared `Tooltip` primitive (150 ms dwell, portalled,
+rest of the cycle: `剩余 605 已用 20% 剩余日均 43` (English: `Remaining 605 used
+20% Remaining daily average 43`). The share is the one the service computed
+(`percentUsed`); a null there means it could not be derived, and the segment is
+left out rather than shown as a made-up 0%. The hover detail is the shared `Tooltip` primitive (150 ms dwell, portalled,
 bottom-start aligned), not the native `title`: the multi-line list renders as
 one styled tooltip. A host without primitives still gets the plain `title`
 fallback.
