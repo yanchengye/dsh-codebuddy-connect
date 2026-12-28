@@ -325,6 +325,21 @@ reset instant the chip shows no forecast at all rather than a guess, and a
 unmetered account reads `Unmetered` with no forecast, which is the honest answer
 for a plan that has nothing to divide.
 
+## Checking for updates
+
+The Settings panel has an **Updates** section: it reads the installed copy's
+version from its own `package.json`, asks the npm registry for the package's
+`latest` tag, and compares them (`1.2.10 > 1.2.9`, and a release outranks its
+prereleases). The route is `GET /plugins/dsh-codebuddy-connect/update`; the
+panel calls it once on open and on every click of "Check for updates"
+(`?refresh=1` bypasses the 10-minute cache).
+
+This is a comparison only — it never installs anything. When a newer version
+exists the section shows the `latest` version and the install command
+(`dsh plugin add dsh-codebuddy-connect@latest`); the actual upgrade stays the
+user's call. A failed registry read is reported as an error and keeps the last
+good answer rather than claiming the plugin is up to date.
+
 ## Scrolling inside the `main` slot
 
 The panel is a `main` occupant, and that slot does not scroll for its occupants.
@@ -400,6 +415,8 @@ work, not for provider settings.
   Plus `POST|GET|DELETE /plugins/dsh-codebuddy-connect/login` for the browser
   sign-in handshake (`createLoginFlow`), which persists the session under
   `CODEBUDDY_ACCESS_TOKEN`.
+  Plus `GET /plugins/dsh-codebuddy-connect/update` for the version comparison.
+  Plus the update route for the version comparison.
 - `cordis.patch.yml` — the `llm-pi-ai` profile override.
 
 ## License
